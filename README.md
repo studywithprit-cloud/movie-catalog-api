@@ -10,7 +10,7 @@ The controller maps `/api/movies` to list, create, read, update and delete opera
 
 ## Run locally
 
-Use Java 17 and Maven. Check the placement of `application.properties` and supply `DB_PASSWORD` through the environment if needed.
+Use Java 17 and Maven. The packaged app includes its H2 configuration.
 
 ```powershell
 mvn clean package
@@ -23,7 +23,7 @@ Request `GET http://localhost:8080/api/movies`. Create a record with a title and
 
 ## Scope and limitations
 
-The embedded database resets on restart. Maven compiled the sources, but this copy has no automated test suite.
+The embedded database resets on restart. Run mvn test to exercise the HTTP endpoints with MockMvc and H2, including invalid requests and protection against overwriting an existing movie during creation.
 
 ## Example request
 

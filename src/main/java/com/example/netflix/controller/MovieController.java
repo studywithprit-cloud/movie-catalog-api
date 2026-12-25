@@ -33,6 +33,7 @@ public class MovieController {
 
     @PostMapping
     public ResponseEntity<Movie> createMovie(@Valid @RequestBody Movie movie) {
+        movie.setId(null);
         Movie created = movieService.saveMovie(movie);
         return ResponseEntity.status(201).body(created);
     }
